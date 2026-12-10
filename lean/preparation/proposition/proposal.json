@@ -1,0 +1,123 @@
+{
+  "clauses": [
+    {
+      "excerpt": "A permutation of length $n\\ge 1$ is an ordering $\\pi_1,\\ldots,\\pi_n$ of $1,\\ldots,n$.",
+      "id": "positive-length-permutation",
+      "lean_fragment": "def Franklin1324321.avoiders (k : ℕ) : Set (List ℕ) :=\n  {p | ∃ n : ℕ, 1 ≤ n ∧ p.Perm (List.range' 1 n) ∧\n    Franklin1324321.isIndecomposable p ∧\n    Franklin1324321.inversions p = k ∧\n    ¬ Franklin1324321.occurs [1, 3, 2] p ∧\n    ¬ Franklin1324321.occurs [4, 3, 2, 1] p}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "It is direct-sum indecomposable if there is no cut $1\\le j<n$ whose first $j$ entries are an ordering of $1,\\ldots,j$.",
+      "id": "direct-sum-indecomposability",
+      "lean_fragment": "def Franklin1324321.isIndecomposable (p : List ℕ) : Prop :=\n  ∀ cut : ℕ, 1 ≤ cut → cut < p.length →\n    ¬ (p.take cut).Perm (List.range' 1 cut)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "An inversion is a pair of positions $i<j$ with $\\pi_i>\\pi_j$.",
+      "id": "inversion-count",
+      "lean_fragment": "def Franklin1324321.inversions (p : List ℕ) : ℕ :=\n  ((List.range p.length).map fun i =>\n    ((List.range p.length).filter fun j =>\n      decide (i < j ∧ p.getD j 0 < p.getD i 0)).length).sum",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A permutation avoids a classical pattern if no subsequence has the same relative order as that pattern.",
+      "id": "classical-pattern-occurrence",
+      "lean_fragment": "def Franklin1324321.occurs (pattern p : List ℕ) : Prop :=\n  let ranks := pattern.foldr max 0\n  ∃ value : ℕ → ℕ,\n    (∀ r : ℕ, 1 ≤ r → r < ranks → value r < value (r + 1)) ∧\n    (∀ r : ℕ, 1 ≤ r → r ≤ ranks → value r ∈ p) ∧\n    (pattern.map value).Sublist p",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "that avoid the classical patterns $132$ and $4321$.",
+      "id": "simultaneous-132-4321-avoidance",
+      "lean_fragment": "def Franklin1324321.avoiders (k : ℕ) : Set (List ℕ) :=\n  {p | ∃ n : ℕ, 1 ≤ n ∧ p.Perm (List.range' 1 n) ∧\n    Franklin1324321.isIndecomposable p ∧\n    Franklin1324321.inversions p = k ∧\n    ¬ Franklin1324321.occurs [1, 3, 2] p ∧\n    ¬ Franklin1324321.occurs [4, 3, 2, 1] p}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "An integer partition of $k$ is a weakly decreasing list of positive integers summing to $k$.",
+      "id": "integer-partition-of-k",
+      "lean_fragment": "def Franklin1324321.isPartition (n : ℕ) (p : List ℕ) : Prop :=\n  p.Pairwise (fun a b => b ≤ a) ∧\n    (∀ x ∈ p, 0 < x) ∧ p.sum = n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The restriction on parts amounts to allowing at most two distinct part sizes, with repeated parts allowed.",
+      "id": "no-intermediate-part",
+      "lean_fragment": "def Franklin1324321.noIntermediatePart (p : List ℕ) : Prop :=\n  ∀ a ∈ p, ∀ b ∈ p, ∀ c ∈ p, a < b → b < c → False\n\ndef Franklin1324321.gapPartitions (n : ℕ) : Set (List ℕ) :=\n  {p | Franklin1324321.isPartition n p ∧\n    Franklin1324321.noIntermediatePart p}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "At $k=0$, the permutation $1$ and the empty partition give a count of one on each side.",
+      "id": "zero-inversion-boundary",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ k : ℕ,\n    (Franklin1324321.avoiders k).ncard =\n      (Franklin1324321.gapPartitions k).ncard",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\\lvert I_k(132,4321)\\rvert=\\lvert P_k\\rvert$$\n\nfor every $k\\in\\mathbb{N}_0$. Is this equality correct?",
+      "id": "cardinality-equality-for-all-k",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ k : ℕ,\n    (Franklin1324321.avoiders k).ncard =\n      (Franklin1324321.gapPartitions k).ncard",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-b75b6a611981b4c530d7055f9e50fcecb552a764",
+  "reading": {
+    "en": {
+      "contribution": "The formal target fixes the classical subsequence patterns, the positive-length permutation domain, and the equality of the two finite counts for every natural inversion number, including zero.",
+      "credit": "Atli Fannar Franklín states the conjecture on numerical evidence in Section 1, printed page 2 of arXiv:2410.07467v4 (2025). Theorem 3 supplies the partition indexing for the broader 132-only family.",
+      "motivation": "Franklín asks whether counting direct-sum indecomposable 132- and 4321-avoiders by inversions gives the same sequence as counting integer partitions with at most two part sizes.",
+      "statement": "For each $k\\in\\mathbb{N}_0$, let $I_k(132,4321)$ be the set of direct-sum indecomposable permutations of positive finite length with exactly $k$ inversions that avoid the classical patterns $132$ and $4321$. Let $P_k$ be the set of integer partitions of $k$ in which no part lies strictly between the smallest and largest parts. At $k=0$, include the empty partition. Franklín conjectured that\n\n$$\\lvert I_k(132,4321)\\rvert=\\lvert P_k\\rvert$$\n\nfor every $k\\in\\mathbb{N}_0$. Is this equality correct?",
+      "title": "Franklín's conjecture on indecomposable 132- and 4321-avoiders by inversions"
+    },
+    "zh": {
+      "contribution": "形式化固定了经典子序列模式、正长度置换以及整数分拆，把猜想陈述为对每个非负逆序数成立的有限集合基数等式，并纳入零边界。",
+      "credit": "Atli Fannar Franklín 在 arXiv:2410.07467v4（2025）第 1 节印刷第 2 页依据数值证据提出猜想。定理 3 给出较宽的仅避开 132 的置换族所对应的分拆指标。",
+      "motivation": "Franklín 将按逆序数枚举同时避免 132 与 4321 的直和不可分置换，与至多有两种不同部分大小的整数分拆计数联系起来。",
+      "statement": "对每个 $k\\in\\mathbb{N}_0$，令 $I_k(132,4321)$ 为长度为正、恰有 $k$ 个逆序且避免经典模式 $132$ 与 $4321$ 的直和不可分置换的集合。令 $P_k$ 为 $k$ 的整数分拆中不含严格介于最小部分与最大部分之间的部分的分拆集合。当 $k=0$ 时，纳入空分拆。Franklín 猜想对每个 $k\\in\\mathbb{N}_0$，都有\n\n$$\\lvert I_k(132,4321)\\rvert=\\lvert P_k\\rvert$$\n\n这个等式成立吗？",
+      "title": "Franklín 关于避免 132 与 4321 的直和不可分置换的逆序计数猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-020836-1951-Franklin1324321InversionPartitionCount",
+  "review_scope": {
+    "boundary_cases": "The case k = 0 compares the singleton permutation [1] and the empty partition. Equal parts are allowed, and the two forbidden patterns are automatically absent when the permutation is shorter than their lengths.",
+    "correspondence": {
+      "conclusion": "For every natural inversion count k, the two finite sets have equal cardinality.",
+      "correspondence": "The fixed paper defines Iₖ with the inversion count k and Theorem 3 explicitly indexes partitions by k. In Lean the same outer Nat binder indexes avoiders and gapPartitions, and Set.ncard expresses the numerical equality.",
+      "definitions": "A positive-length permutation uses each label from 1 through n once. A direct-sum cut is a proper nonempty prefix with exactly the first j labels. Classical occurrences preserve relative order in a subsequence. Partitions are nonincreasing positive lists.",
+      "hypotheses": "Each avoider is direct-sum indecomposable, has exactly k inversions and avoids both specified patterns. Each partition has sum k and at most two distinct positive part sizes.",
+      "reviewer": "site-review-G70qiQZQHXmvNLO8Mt7aUPgucDQ5Pqon8s-l5vW0FHE",
+      "scope": "The manuscript freezes Franklín’s conjectured equality, with the explicit zero endpoint. Section 1 also contains a separate 321/1342 inversion conjecture and two experimental fixed-length growth statements.",
+      "source_statement": "Section 1, printed page 2, conjectures that Iₖ(132,4321) is enumerated by partitions with no parts strictly between the smallest and largest part."
+    },
+    "dependencies": "The Lean target imports Mathlib and builds its definitions from Nat, List.Perm, List.Sublist, List.Pairwise and Set.ncard. Lemma 1 and Theorem 3 of the cited paper supply a finiteness and indexing check for the source reading.",
+    "domains": "The two families are sets of lists of natural numbers. The permutation lengths are positive and vary within each inversion class. Partition parts are positive and the zero partition is empty.",
+    "nonvacuity": "The sets at k = 0 each contain exactly one object. For a fixed k the permutation side is finite by Lemma 1, and positive parts with sum k bound both the part sizes and the partition length.",
+    "preparer": "site-publication-b75b6a611981b4c530d7055f9e50fcecb552a764",
+    "reviewer": "site-review-G70qiQZQHXmvNLO8Mt7aUPgucDQ5Pqon8s-l5vW0FHE",
+    "source_sha256": "a323023f5b31d2719d34baf7fa05f810dfdefe2141e5a50014ba739596886c54",
+    "target_digest": "d57bacddcad45082c6178e29f31bf807782a8b1e6802830bd8d0e12ca882e9d7"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Atli Fannar Franklín"
+    ],
+    "locator": "arXiv:2410.07467v4, Section 1, printed p. 2, fixed text lines 96–100, the conjecture beginning “We conjecture based on numerical evidence” for $I_k(132,4321)$.",
+    "path": "README.md",
+    "prior_credit": "Atli Fannar Franklín formulated the equality as a conjecture based on numerical evidence in Section 1 of the cited version.",
+    "revision": "b75b6a611981b4c530d7055f9e50fcecb552a764",
+    "sha256": "a323023f5b31d2719d34baf7fa05f810dfdefe2141e5a50014ba739596886c54"
+  },
+  "source_digest": "a323023f5b31d2719d34baf7fa05f810dfdefe2141e5a50014ba739596886c54",
+  "sources": {
+    "README.md": {
+      "sha256": "a323023f5b31d2719d34baf7fa05f810dfdefe2141e5a50014ba739596886c54"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef Franklin1324321.isIndecomposable (p : List ℕ) : Prop :=\n  ∀ cut : ℕ, 1 ≤ cut → cut < p.length →\n    ¬ (p.take cut).Perm (List.range' 1 cut)\n\ndef Franklin1324321.occurs (pattern p : List ℕ) : Prop :=\n  let ranks := pattern.foldr max 0\n  ∃ value : ℕ → ℕ,\n    (∀ r : ℕ, 1 ≤ r → r < ranks → value r < value (r + 1)) ∧\n    (∀ r : ℕ, 1 ≤ r → r ≤ ranks → value r ∈ p) ∧\n    (pattern.map value).Sublist p\n\ndef Franklin1324321.inversions (p : List ℕ) : ℕ :=\n  ((List.range p.length).map fun i =>\n    ((List.range p.length).filter fun j =>\n      decide (i < j ∧ p.getD j 0 < p.getD i 0)).length).sum\n\ndef Franklin1324321.avoiders (k : ℕ) : Set (List ℕ) :=\n  {p | ∃ n : ℕ, 1 ≤ n ∧ p.Perm (List.range' 1 n) ∧\n    Franklin1324321.isIndecomposable p ∧\n    Franklin1324321.inversions p = k ∧\n    ¬ Franklin1324321.occurs [1, 3, 2] p ∧\n    ¬ Franklin1324321.occurs [4, 3, 2, 1] p}\n\ndef Franklin1324321.isPartition (n : ℕ) (p : List ℕ) : Prop :=\n  p.Pairwise (fun a b => b ≤ a) ∧\n    (∀ x ∈ p, 0 < x) ∧ p.sum = n\n\ndef Franklin1324321.noIntermediatePart (p : List ℕ) : Prop :=\n  ∀ a ∈ p, ∀ b ∈ p, ∀ c ∈ p, a < b → b < c → False\n\ndef Franklin1324321.gapPartitions (n : ℕ) : Set (List ℕ) :=\n  {p | Franklin1324321.isPartition n p ∧\n    Franklin1324321.noIntermediatePart p}\n\ndef wishpool_target_prop : Prop :=\n  ∀ k : ℕ,\n    (Franklin1324321.avoiders k).ncard =\n      (Franklin1324321.gapPartitions k).ncard\n",
+    "state": "preparing",
+    "target_digest": "d57bacddcad45082c6178e29f31bf807782a8b1e6802830bd8d0e12ca882e9d7"
+  },
+  "target_id": "proposition"
+}

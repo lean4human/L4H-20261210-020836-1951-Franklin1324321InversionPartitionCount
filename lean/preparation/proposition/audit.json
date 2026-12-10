@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At n = 1 the list [1] is allowed. No witness of positive length can make the empty list into an avoider.",
+      "clause": "positive-length-permutation",
+      "conclusion": "An ordered input list represents exactly one positive-length permutation, so the cardinality counts permutations directly.",
+      "definitions": "List.Perm with List.range' 1 n means the input is a reordering of the integers from 1 through n, each occurring once.",
+      "dependencies": "List.Perm preserves length and multiplicity. List.range' 1 n lists the exact positive labels used in the manuscript.",
+      "hypotheses": "The witness satisfies 1 ≤ n, and the same permutation must satisfy the indecomposability, exact inversion count and avoidance predicates.",
+      "nonvacuity": "The list [1] has length one, no proper cut, zero inversions and no occurrence of either forbidden pattern.",
+      "quantifiers": "For each inversion number k, membership allows any positive length n through an existential witness.",
+      "scope_and_credit": "This is Franklín’s permutation domain across lengths in Section 1. The later discussion of fixed length n concerns a separate question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The lower bound excludes the empty prefix and the upper bound excludes the whole list. For a singleton there is no cut.",
+      "clause": "direct-sum-indecomposability",
+      "conclusion": "The negated prefix permutation blocks every split into two nonempty direct-sum factors.",
+      "definitions": "A prefix permuting [1, …, cut] characterizes a direct-sum split. The suffix consists of the higher labels, standardized by subtracting cut.",
+      "dependencies": "List.take selects the first cut entries and List.Perm disregards their internal arrangement while checking exactly their labels.",
+      "hypotheses": "The cut test is applied to an actual permutation, so the labels allocated to the prefix determine the labels remaining in the suffix.",
+      "nonvacuity": "For [2,1] the first entry is 2, so its single proper nonempty prefix does not give a direct-sum split.",
+      "quantifiers": "The predicate checks every cut satisfying 1 ≤ cut and cut < p.length, exactly the nonempty proper prefixes.",
+      "scope_and_credit": "The prefix test expresses the direct sum introduced by Franklín in Section 1 using the convention attributed there to Lentin and Comtet.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Repeated or identical positions contribute nothing because of i < j. A length-one permutation contributes zero.",
+      "clause": "inversion-count",
+      "conclusion": "The sum of filter lengths counts each inversion exactly once. The avoider membership test requires this sum to equal k.",
+      "definitions": "The retained pair satisfies i < j and p[j] < p[i], the same strict value reversal as πᵢ > πⱼ in the manuscript.",
+      "dependencies": "The list ranges, decidable comparison, filtering, length and sum realize a finite pair count using ordinary Mathlib list operations.",
+      "hypotheses": "Both indices lie in List.range p.length, so each getD accesses a valid position and its fallback is never used.",
+      "nonvacuity": "In [2,1], the two distinct positions form exactly one inversion, confirming the order of the comparison.",
+      "quantifiers": "The two list ranges enumerate all ordered pairs of valid zero-based positions for each permutation.",
+      "scope_and_credit": "Section 1 defines the inversion statistic and Iₖ. The use of zero-based Lean indices preserves the same positional relation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A list shorter than the pattern admits no mapped sublist. Values assigned to unused ranks have no effect.",
+      "clause": "classical-pattern-occurrence",
+      "conclusion": "Existence of the mapped sublist is equivalent to a classical occurrence. Negating that existence implements pattern avoidance.",
+      "definitions": "Mapping pattern entries through increasing rank values yields an order-isomorphic list. List.Sublist preserves order while allowing skipped entries.",
+      "dependencies": "Pattern.map preserves pattern order. The rank membership conditions follow from the sublist for these patterns because every used rank occurs.",
+      "hypotheses": "Both patterns used by the target have exactly the ranks from one to their maximum. The monotonicity condition therefore covers all used ranks.",
+      "nonvacuity": "The list [1,4,3,2] contains [1,3,2] by selecting the entries 1, 4 and 2 in their original order.",
+      "quantifiers": "An occurrence existentially selects values for the ranks, with strict increase checked between every adjacent pair of used ranks.",
+      "scope_and_credit": "This agrees with the classical order-isomorphism definition in Section 1 and the notation Franklín attributes to Bevan.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Permutations of length one or two avoid both patterns. A length-three permutation automatically avoids 4321.",
+      "clause": "simultaneous-132-4321-avoidance",
+      "conclusion": "The avoiders set is the intersection of the two avoidance classes inside the direct-sum indecomposables having exactly k inversions.",
+      "definitions": "The list [1,3,2] encodes the 132 ordering and [4,3,2,1] encodes a decreasing sequence of four ranks.",
+      "dependencies": "Each condition calls the same rank-based occurrence predicate with a concrete pattern and then negates the proposition.",
+      "hypotheses": "The two negated occurrences are conjuncts of the positive-length, indecomposable, k-inversion membership test.",
+      "nonvacuity": "The permutation [2,1] meets both avoidance conditions and supplies a length-two member with one inversion.",
+      "quantifiers": "For each k and each candidate p, the two avoidance conditions are imposed together on that same p.",
+      "scope_and_credit": "The pattern pair agrees with the example immediately preceding Franklín’s restricted-partition conjecture in Section 1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k = 0, a nonempty list of positive parts would have positive sum. The empty list meets all three conditions.",
+      "clause": "integer-partition-of-k",
+      "conclusion": "Nonincreasing order gives one list per multiset of positive parts with total k, as required for integer partitions.",
+      "definitions": "Pairwise with the relation b ≤ a gives nonincreasing order. The other two conjuncts require positive parts and the specified sum.",
+      "dependencies": "Mathlib List.Pairwise checks each earlier and later pair, List membership tests the positivity of all entries and List.sum totals them.",
+      "hypotheses": "The index of the partition predicate is supplied by gapPartitions at the same k used in the avoider count.",
+      "nonvacuity": "For any positive k the single-entry list [k] is a partition of k and satisfies the additional restriction on part sizes.",
+      "quantifiers": "For a fixed sum, every ordered pair of entries and every entry are subject to their respective list conditions.",
+      "scope_and_credit": "Theorem 3 identifies partitions of k in the 132-only case and supports the reading of the implicit index in the Section 1 conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Empty and single-size partitions satisfy the triple condition. In a two-size partition, every part has one of the two extreme sizes.",
+      "clause": "no-intermediate-part",
+      "conclusion": "gapPartitions imposes the ordinary partition conditions and then permits at most two distinct positive part sizes.",
+      "definitions": "Three distinct sizes can be sorted into a strict triple. In a nonempty finite partition this exists exactly when a part lies strictly between its extreme sizes.",
+      "dependencies": "The universal membership quantifiers and strict Nat inequalities avoid defining extrema on an empty list.",
+      "hypotheses": "The strict comparisons refer to values of parts. Equal sizes can appear at several positions without creating a strict triple.",
+      "nonvacuity": "The partition [3,3,1] is admitted since it uses two sizes. The partition [3,2,1] contains a strictly intermediate part.",
+      "quantifiers": "The test ranges over all three choices of member values a, b and c and rules out a < b < c.",
+      "scope_and_credit": "This is the restriction stated by Franklín immediately after introducing Iₖ(132,4321) on printed page 2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The singleton [1] has no inversions or forbidden occurrences. By Lemma 1 an indecomposable with zero inversions has n ≤ 1.",
+      "clause": "zero-inversion-boundary",
+      "conclusion": "At k = 0 both finite cardinalities equal one. Thus the explicitly included endpoint agrees with the manuscript.",
+      "definitions": "At k = 0 the two sets are { [1] } and { [] }, using the positive-length permutation definition and positive partition parts.",
+      "dependencies": "The paper’s Lemma 1 bounds the length on the left. Positivity of each entry suffices for uniqueness on the partition side.",
+      "hypotheses": "The permutation still needs positive length and direct-sum indecomposability, and the partition still has positive entries and sum zero.",
+      "nonvacuity": "On the right, [] has sum zero and vacuously satisfies positivity, pairwise ordering and the triple restriction.",
+      "quantifiers": "The conclusion is quantified over Lean Nat, which includes zero in the domain of the inversion count.",
+      "scope_and_credit": "Section 1 includes I₀ in its displayed range. The manuscript makes the singleton and empty partition conventions explicit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The quantifier covers zero and every positive k. Lemma 1 bounds permutation length by k + 1 and positivity bounds partition length by k.",
+      "clause": "cardinality-equality-for-all-k",
+      "conclusion": "The target asserts exact equality of the two counts at each k, following the paper’s statement that one class is enumerated by the other count.",
+      "definitions": "Set.ncard is the natural cardinality for a finite set. The left set is avoiders k and the right set is gapPartitions k.",
+      "dependencies": "Finiteness on the left follows from the paper’s Lemma 1 and the finite number of permutations of each bounded length. The positive sum k bounds each partition part by k and bounds the list length.",
+      "hypotheses": "The hypotheses are in the set definitions. There is no added restriction on k, and permutations can have any permitted positive length.",
+      "nonvacuity": "Both families are finite by the length bounds, and at k = 0 each has a member. The equality is therefore interpreted as an ordinary counting problem.",
+      "quantifiers": "A single universal Nat binder ranges over all k and supplies the same value to both finite sets.",
+      "scope_and_credit": "Atli Fannar Franklín proposed this equality on numerical evidence in Section 1 of arXiv:2410.07467v4. The target preserves the conjectural polarity.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "79f31606531e5f5cdcf5431c654fb4244c44a547faef382ad801852bae620c55",
+  "repository": "lean4human/L4H-20261210-020836-1951-Franklin1324321InversionPartitionCount",
+  "reviewer_operation": "site-review-G70qiQZQHXmvNLO8Mt7aUPgucDQ5Pqon8s-l5vW0FHE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README and Target cover the full Section 1 conjecture for all nonnegative inversion counts, all permitted positive permutation lengths, the direct-sum and exact inversion conditions, both classical avoidance conditions, partitions of the same k with at most two distinct part sizes, and equality of the two finite cardinalities. Section 1 uses I₀ and Theorem 3 confirms the partition indexing. The explicit zero case follows from the positive-length convention, Lemma 1 and positivity of parts. The neighboring length-growth observations and the 321/1342 conjecture have separate scopes.",
+  "source_digest": "a323023f5b31d2719d34baf7fa05f810dfdefe2141e5a50014ba739596886c54",
+  "target_id": "proposition"
+}

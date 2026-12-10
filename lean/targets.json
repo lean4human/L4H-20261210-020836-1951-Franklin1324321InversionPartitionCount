@@ -24,6 +24,30 @@
           "value": "该猜想把避免 $132$ 与 $4321$ 的直和不可分置换按 $k$ 个逆序的计数，与至多有两种部分大小的 $k$ 的分拆数联系起来。"
         }
       },
+      "review": {
+        "boundary_cases": "The case k = 0 compares the singleton permutation [1] and the empty partition. Equal parts are allowed, and the two forbidden patterns are automatically absent when the permutation is shorter than their lengths.",
+        "correspondence": {
+          "conclusion": "For every natural inversion count k, the two finite sets have equal cardinality.",
+          "correspondence": "The fixed paper defines Iₖ with the inversion count k and Theorem 3 explicitly indexes partitions by k. In Lean the same outer Nat binder indexes avoiders and gapPartitions, and Set.ncard expresses the numerical equality.",
+          "definitions": "A positive-length permutation uses each label from 1 through n once. A direct-sum cut is a proper nonempty prefix with exactly the first j labels. Classical occurrences preserve relative order in a subsequence. Partitions are nonincreasing positive lists.",
+          "hypotheses": "Each avoider is direct-sum indecomposable, has exactly k inversions and avoids both specified patterns. Each partition has sum k and at most two distinct positive part sizes.",
+          "reviewer": "site-review-G70qiQZQHXmvNLO8Mt7aUPgucDQ5Pqon8s-l5vW0FHE",
+          "scope": "The manuscript freezes Franklín’s conjectured equality, with the explicit zero endpoint. Section 1 also contains a separate 321/1342 inversion conjecture and two experimental fixed-length growth statements.",
+          "source_statement": "Section 1, printed page 2, conjectures that Iₖ(132,4321) is enumerated by partitions with no parts strictly between the smallest and largest part."
+        },
+        "dependencies": "The Lean target imports Mathlib and builds its definitions from Nat, List.Perm, List.Sublist, List.Pairwise and Set.ncard. Lemma 1 and Theorem 3 of the cited paper supply a finiteness and indexing check for the source reading.",
+        "domains": "The two families are sets of lists of natural numbers. The permutation lengths are positive and vary within each inversion class. Partition parts are positive and the zero partition is empty.",
+        "evidence": {
+          "audit_sha256": "7ad58692dd601d9e5637f32af10b2662ca88b030287d17b45acb08d2b5d00447",
+          "owner_pull_request": 1,
+          "proposal_sha256": "79f31606531e5f5cdcf5431c654fb4244c44a547faef382ad801852bae620c55"
+        },
+        "nonvacuity": "The sets at k = 0 each contain exactly one object. For a fixed k the permutation side is finite by Lemma 1, and positive parts with sum k bound both the part sizes and the partition length.",
+        "preparer": "site-publication-b75b6a611981b4c530d7055f9e50fcecb552a764",
+        "reviewer": "site-review-G70qiQZQHXmvNLO8Mt7aUPgucDQ5Pqon8s-l5vW0FHE",
+        "source_sha256": "a323023f5b31d2719d34baf7fa05f810dfdefe2141e5a50014ba739596886c54",
+        "target_digest": "d57bacddcad45082c6178e29f31bf807782a8b1e6802830bd8d0e12ca882e9d7"
+      },
       "source": {
         "authors": [
           "Atli Fannar Franklín"
@@ -34,7 +58,7 @@
         "revision": "b75b6a611981b4c530d7055f9e50fcecb552a764",
         "sha256": "a323023f5b31d2719d34baf7fa05f810dfdefe2141e5a50014ba739596886c54"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "d57bacddcad45082c6178e29f31bf807782a8b1e6802830bd8d0e12ca882e9d7"
     }
   }
